@@ -33,6 +33,13 @@ export function SignIn() {
       <Button type="submit" isLoading={isLoading}>
         Entrar
       </Button>
+
+      <a
+        href="/signup"
+        className="text-sm font-semibold text-gray-200 mt-10 mb-4 text-center hover:text-green-700 transition ease-linear"
+      >
+        Criar conta
+      </a>
     </form>
   );
 }
