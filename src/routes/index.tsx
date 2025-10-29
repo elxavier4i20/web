@@ -8,10 +8,8 @@ import { AuthRoutes } from "./auth-routes";
 import { ManagerRoutes } from "./ManagerRoutes";
 import { EmployeeRoutes } from "./EmployeeRoutes";
 
-const isLoading = false;
-
 export function Routes() {
-  const { session } = useAuth();
+  const { session, isLoading } = useAuth();
 
   function Route() {
     switch (session?.user.role) {
