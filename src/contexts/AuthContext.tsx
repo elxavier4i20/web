@@ -1,11 +1,15 @@
+import { useState } from "react";
 import { createContext, type ReactNode } from "react";
 
-export const AuthContex = createContext({});
+type AuthContext = {
+  session: null | UserApiResponse;
+};
+
+export const AuthContex = createContext({} as AuthContext);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<null | UserApiResponse>(null);
   return (
-    <AuthContex.Provider value={{ name: "Elson Xavbier" }}>
-      {children}
-    </AuthContex.Provider>
+    <AuthContex.Provider value={{ session }}>{children}</AuthContex.Provider>
   );
 }
