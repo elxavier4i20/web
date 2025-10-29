@@ -5,6 +5,7 @@ type AuthContext = {
   isLoading: boolean;
   session: null | UserApiResponse;
   save: (data: UserApiResponse) => void;
+  remove: () => void;
 };
 
 const LOCAL_STORAGE_KEY = "@refund";
@@ -23,6 +24,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(`${LOCAL_STORAGE_KEY}:token`, data.token);
 
     setSession(data);
+  }
+
+  function remove() {
+    setSession(null);
+    localStorage.removeItem(`${LOCAL_STORAGE_KEY}:user`);
+    localStorage.removeItem(`${LOCAL_STORAGE_KEY}:token`);
+
+    window.location.assign("/");
   }
 
   function loadUser() {
@@ -44,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContex.Provider value={{ session, save, isLoading }}>
+    <AuthContex.Provider value={{ session, save, isLoading, remove }}>
       {children}
     </AuthContex.Provider>
   );
