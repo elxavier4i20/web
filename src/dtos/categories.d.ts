@@ -1,7 +1,7 @@
 enum CategoriesAPIEnum {
-  Food = "Food",
+  Food = "food",
   Others = "others",
-  Services = "Services",
+  Services = "services",
   Transport = "transport",
   Accommodation = "accommodation",
 }
